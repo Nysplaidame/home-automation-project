@@ -31,6 +31,23 @@ VM 101 and VM 104 are retained temporarily as rollback points. Production DNS
 and static addresses belong to CT 111 and CT 114. Never start either retired VM
 while its replacement LXC is running.
 
+The MINIX NEO Z350 host has **64 GB RAM** (confirmed 2026-08-02). The
+`main/README.md` figure of 16 GB and the BOM figure of 32 GB are both stale.
+The i3-N350 provides 8 cores / 8 threads, which remains the tighter resource.
+
+On 2026-08-02, docker-host (VM 103) was raised from 2 vCPU / 6 GB to
+**4 vCPU / 8 GB** and given a 2 GB swapfile, after an unconstrained container
+build saturated both of its original cores and made the VM unreachable for
+roughly 75 minutes. See
+`main/docs/troubleshooting/2026-08-02-docker-host-build-saturation.md`. Do not
+run source builds on docker-host.
+
+Two records in this document are contradicted by that incident and need
+revalidation: the 2026-07-05 docker-host guest-agent check below is stale, as
+`qemu-guest-agent` was **not running** on 2026-08-02, and port 53 is not a valid
+health probe except from `192.168.20.1` or `192.168.60.10` because `DOCKER-USER`
+scopes it to those sources.
+
 ## Network and router
 
 - The live OpenWrt VLAN 50 internal identifier is `iot_sensors` for its UCI

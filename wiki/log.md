@@ -196,3 +196,9 @@
 - Docker-host and monitoring Docker-published ports now use persistent, source-scoped `DOCKER-USER` policies with rollback snapshots and representative allow/deny proofs.
 - Pages updated: [[entities/docker-host]], [[entities/monitoring-vm]]
 - Notes: Tailscale identity/ACL proof remains owner-supervised; no broad port exposure was introduced.
+
+## [2026-08-02] update | docker-host resize and MINIX RAM correction
+- Docker-host raised to 4 vCPU / 8 GB with a 2 GB swapfile after an unconstrained container build saturated its two original cores and made the VM unreachable for ~75 minutes.
+- MINIX installed RAM confirmed as 64GB, closing the long-standing README (16GB) vs BOM (32GB) open question; the i3-N350's 8 threads are the real sizing constraint.
+- Pages updated: [[entities/docker-host]], [[entities/minix-neo-z350]]
+- Notes: Corrected two stale wiki claims against live state — the MINIX page still said Proxmox was not installed, and docker-host's `qemu-guest-agent` is not running despite the install phase enabling it. Canonical record is `main/docs/troubleshooting/2026-08-02-docker-host-build-saturation.md`.

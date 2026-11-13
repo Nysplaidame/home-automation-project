@@ -3,7 +3,7 @@ title: "MINIX NEO Z350-0dB"
 category: entity
 tags: [hardware, compute, proxmox, minipc]
 created: 2026-04-07
-updated: 2026-04-07
+updated: 2026-08-02
 sources: [project-readme, hardware-bom]
 status: stable
 ---
@@ -11,7 +11,7 @@ status: stable
 # MINIX NEO Z350-0dB
 
 **Type:** device — compute hardware (Mini PC)
-**Status:** ✅ Owned / ⏳ Proxmox not yet installed
+**Status:** ✅ Owned / ✅ Proxmox VE 9.1.9 live (corrected 2026-08-02)
 **Related:** [[entities/proxmox]], [[entities/home-assistant]], [[entities/frigate]]
 
 ## Overview
@@ -21,7 +21,7 @@ Fanless Intel mini PC used as the Proxmox hypervisor host for the entire home au
 ## Key Properties
 
 - CPU: Intel i3-N350
-- RAM: 16GB DDR4 (BOM lists 32GB — verify actual on receipt)
+- RAM: 64GB DDR4 (confirmed 2026-08-02; README said 16GB, BOM said 32GB)
 - Storage: 512GB M.2 PCIe Gen3 SSD
 - Form factor: fanless / passively cooled
 - OS: Proxmox VE (bare metal)
@@ -43,9 +43,14 @@ Fanless Intel mini PC used as the Proxmox hypervisor host for the entire home au
 
 ## Open Questions
 
-- [ ] Verify actual installed RAM (README says 16GB, BOM says 32GB)
+- [x] Verify actual installed RAM — confirmed **64GB** on 2026-08-02. Both the
+      README (16GB) and the BOM (32GB) were wrong.
 - [ ] Confirm M.2 slot is PCIe Gen3 or Gen4
 
 ## Change Log
 
+- 2026-08-02: Corrected installed RAM to 64GB, resolving the README/BOM
+  conflict. Noted that the i3-N350's 8 cores / 8 threads, not RAM, is the
+  binding constraint when sizing guests; see
+  [[entities/docker-host]] and the 2026-08-02 build-saturation incident.
 - 2026-04-07: Page created from README + BOM ingest

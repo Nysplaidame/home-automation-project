@@ -3,7 +3,7 @@ title: "Docker Host (VM 103)"
 category: entity
 tags: [software, docker, proxmox, bambuddy, apt-cache, tailscale, monitoring, fail2ban]
 created: 2026-05-08
-updated: 2026-07-10
+updated: 2026-08-02
 sources: [project-readme, project-todo]
 status: stable
 ---
@@ -34,6 +34,11 @@ maintenance window.
 - IP: `192.168.20.102`
 - MAC: `BC:24:11:BC:B8:1A`
 - OS: Debian GNU/Linux 13
+- Resources: 4 vCPU / 8 GB RAM (raised from 2 vCPU / 6 GB on 2026-08-02)
+- Swap: 2 GB `/swapfile`, `vm.swappiness=10`; the VM ran with no swap before
+  2026-08-02
+- `qemu-guest-agent`: installed by the build phase but **not running** as of
+  2026-08-02, so `qm guest exec` is unavailable as a recovery path
 - Docker and Docker Compose: installed
 - Stack path convention: `/opt/stacks/<service>/`
 - Tailscale routes: live `192.168.20.101/32`, `192.168.40.50/32`,
@@ -95,6 +100,11 @@ Grafana and Uptime Kuma should use routed access to the monitoring VM on ports
 
 ## Change Log
 
+- 2026-08-02: Raised to 4 vCPU / 8 GB and added a 2 GB swapfile after an
+  unconstrained container build saturated both original cores and made the VM
+  unreachable for ~75 minutes; recovered by `qm shutdown`/`qm start`. Recorded
+  that `qemu-guest-agent` is not running and that port 53 is source-scoped by
+  `DOCKER-USER` so it cannot be used as a health probe from arbitrary hosts.
 - 2026-07-10: Reconciled Docker published-port enforcement with declared UFW
   policy; unapproved HA access to Homepage, Mermaid Viewer, and Household Hub
   UI is now denied while approved APIs remain reachable.
